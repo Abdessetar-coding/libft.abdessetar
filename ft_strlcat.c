@@ -1,0 +1,39 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strlcat.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abgreou <abgreou@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/21 09:49:26 by abgreou           #+#    #+#             */
+/*   Updated: 2025/11/02 16:34:55 by abgreou          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
+{
+	size_t	dst_len;
+	size_t	src_len;
+	size_t	j;
+
+	dst_len = 0;
+	src_len = 0;
+	while (src[src_len])
+		src_len++;
+	if (!dst || dstsize == 0)
+		return (src_len);
+	while (dst_len < dstsize && dst[dst_len])
+		dst_len++;
+	if (dst_len == dstsize)
+		return (dstsize + src_len);
+	j = 0;
+	while (src[j] && (dst_len + j + 1) < dstsize)
+	{
+		dst[dst_len + j] = src[j];
+		j++;
+	}
+	dst[dst_len + j] = '\0';
+	return (dst_len + src_len);
+}
